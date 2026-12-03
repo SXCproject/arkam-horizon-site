@@ -544,6 +544,8 @@ body{font-feature-settings:"kern","liga";text-rendering:optimizeLegibility}
 #p-binghatti-city h2+.lead,#p-binghatti-city h2+p{margin-top:20px}
 .cta-band .bkdisc{color:#8f9ab3}
 @media(max-width:560px){.bkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bkgrid div{padding:16px 14px;font-size:12.5px}.bkgrid b{font-size:24px}}
+.mailto{color:var(--gold);text-decoration:none;word-break:break-all}.mailto:hover{text-decoration:underline}
+footer .mailto{color:var(--goldl)}
 </style>
 </head>
 <body>
@@ -963,6 +965,7 @@ body{font-feature-settings:"kern","liga";text-rendering:optimizeLegibility}
    <dl>
     <dt data-k="o1">Sede</dt><dd>Meydan Grandstand, 6th floor, Nad Al Sheba, Dubai, UAE</dd>
     <dt data-k="o2">Società</dt><dd>Arkam Horizon Capital L.L.C-FZ</dd>
+    <dt>Email</dt><dd><a class="mailto" href="mailto:arkamhorizon@arkamhorizoncapital.com">arkamhorizon@arkamhorizoncapital.com</a></dd>
     
     <dt data-k="o3">Orari</dt><dd data-k="o3v">Lunedì–venerdì, 9:00–18:00 (ora di Dubai)</dd>
    </dl>
@@ -1005,7 +1008,7 @@ body{font-feature-settings:"kern","liga";text-rendering:optimizeLegibility}
    <p class="seal">EST. MMXXVI · DUBAI</p>
   </div>
   <div class="fgrid">
-   <div><p data-k="ft1">Società di investimento con sede a Dubai, Emirati Arabi Uniti.</p><p style="margin-top:8px">Meydan Grandstand, 6th floor, Nad Al Sheba, Dubai</p></div>
+   <div><p data-k="ft1">Società di investimento con sede a Dubai, Emirati Arabi Uniti.</p><p style="margin-top:8px">Meydan Grandstand, 6th floor, Nad Al Sheba, Dubai</p><p style="margin-top:8px"><a class="mailto" href="mailto:arkamhorizon@arkamhorizoncapital.com">arkamhorizon@arkamhorizoncapital.com</a></p></div>
    <div><h4 data-k="ft2">AREE</h4><a href="#real-estate">Real Estate</a><a href="#azioni" data-k="s0b">Azioni</a><a href="#oro" data-k="n_au2">Oro</a><a href="#crypto">Crypto</a><a href="#binghatti-city">Binghatti City</a></div>
    <div><h4 data-k="ft3">AZIENDA</h4><a href="#mercati" data-k="n_mk2">News in diretta</a><a href="#dubai" data-k="n2b">Perché Dubai</a><a href="#team">Team</a><a href="#contatti" data-k="n4b">Contatti</a></div>
   </div>
@@ -1023,7 +1026,7 @@ const els=[...document.querySelectorAll('[data-k]')];
 const IT={};els.forEach(e=>{IT[e.dataset.k]=e.innerHTML});
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='it';
-const T={it:{ok:"Grazie. La richiesta è pronta: il modulo verrà collegato alla vostra email aziendale alla messa online.",e1:"Inserite nome, email valida e messaggio.",cpd:"Copiato"},en:{ok:"Thank you. Your request is ready: the form will be connected to your company email when the site goes live.",e1:"Please enter your name, a valid email and a message.",cpd:"Copied"}};
+const T={it:{ok:"Grazie. Si sta aprendo il vostro programma di posta con il messaggio già compilato: premete Invia. In alternativa scriveteci a arkamhorizon@arkamhorizoncapital.com.",e1:"Inserite nome, email valida e messaggio.",cpd:"Copiato"},en:{ok:"Thank you. Your email app is opening with the message already filled in: just press Send. Alternatively, write to arkamhorizon@arkamhorizoncapital.com.",e1:"Please enter your name, a valid email and a message.",cpd:"Copied"}};
 const set=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>{const k=e.dataset.k;if(l==='en'&&EN[k])e.textContent=EN[k];else if(l==='it')e.innerHTML=IT[k]});document.getElementById('l-it').setAttribute('aria-pressed',l==='it');document.getElementById('l-en').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('ahc-lang',l)}catch(_){}};
 document.getElementById('l-it').addEventListener('click',()=>set('it'));
 document.getElementById('l-en').addEventListener('click',()=>set('en'));
@@ -1054,7 +1057,7 @@ document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e
 const cb=document.getElementById('copy');
 if(cb)cb.addEventListener('click',async()=>{const old=cb.textContent;try{await navigator.clipboard.writeText(document.getElementById('ca').textContent);cb.textContent=T[lang].cpd}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById('ca'));const s=getSelection();s.removeAllRanges();s.addRange(r)}setTimeout(()=>cb.textContent=old,1600)});
 const f=document.getElementById('f'),err=document.getElementById('ferr'),msg=document.getElementById('fmsg');
-const fok=document.getElementById('fok');f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fn').value.trim(),m=document.getElementById('fe').value.trim(),t=document.getElementById('fm').value.trim(),c=document.getElementById('fc').checked;if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){err.textContent=T[lang].e1;msg.textContent='';fok.classList.remove('show');return}if(!c){err.textContent=lang==='en'?'Please accept the data processing to continue.':'Accettate il trattamento dei dati per continuare.';return}err.textContent='';msg.textContent=T[lang].ok;fok.classList.remove('show');void fok.offsetWidth;fok.classList.add('show');f.reset()});
+const fok=document.getElementById('fok');f.addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fn').value.trim(),m=document.getElementById('fe').value.trim(),t=document.getElementById('fm').value.trim(),c=document.getElementById('fc').checked;if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){err.textContent=T[lang].e1;msg.textContent='';fok.classList.remove('show');return}if(!c){err.textContent=lang==='en'?'Please accept the data processing to continue.':'Accettate il trattamento dei dati per continuare.';return}err.textContent='';const ar=document.getElementById('fa').value;const sub=(lang==='en'?'Request from website - ':'Richiesta dal sito - ')+ar+' - '+n;const body=(lang==='en'?'Name: ':'Nome: ')+n+'\nEmail: '+m+'\n'+(lang==='en'?'Area: ':'Area: ')+ar+'\n\n'+t;location.href='mailto:arkamhorizon@arkamhorizoncapital.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);msg.textContent=T[lang].ok;fok.classList.remove('show');void fok.offsetWidth;fok.classList.add('show');f.reset()});
 f.addEventListener('input',()=>{err.textContent=''});
 const menu=document.getElementById('menu');menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)});document.getElementById('links').addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
 addEventListener('hashchange',show);show();
