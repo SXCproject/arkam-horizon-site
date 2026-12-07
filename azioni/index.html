@@ -661,7 +661,7 @@ footer .mailto{color:var(--goldl)}
 .sxppl b{display:block;font:600 22px "Cormorant Garamond",serif;color:var(--ink)}
 .sxppl span{font:400 14px Jost;color:var(--soft)}
 .sxtrust .cta{margin-top:34px;flex-wrap:wrap}
-.spcard{display:grid;grid-template-columns:220px 1fr;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--card);margin-top:30px}
+.spcard{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--card);margin-top:30px}
 .spmark{display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 30% 30%,#1d2f5c,#0b1529);min-height:220px}
 .spmark span{font:600 56px "Cormorant Garamond",serif;color:var(--goldl);letter-spacing:.04em}
 .spbody{padding:30px 34px}
@@ -685,6 +685,12 @@ footer .mailto{color:var(--goldl)}
 .lbx.on{opacity:1}.lbx img{max-width:100%;max-height:100%;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .lbx button{position:absolute;top:18px;right:22px;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:44px;height:44px;font-size:22px;cursor:pointer}
 @media(max-width:700px){.sggrid{grid-template-columns:1fr}}
+
+.spmark img{display:block;max-width:82%;max-height:70%;width:auto;height:auto;object-fit:contain}
+.spmark .spcoin{max-height:120px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.45))}
+.splight{background:#fff;border-right:1px solid var(--line)}.splight img{max-width:94%;max-height:80%}
+.sxlogo{width:84px;height:84px;display:block;margin:0 0 18px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+@media(max-width:760px){.splight{border-right:0;border-bottom:1px solid var(--line)}.spmark img{max-height:110px}}
 </style>
 </head>
 <body>
@@ -1145,7 +1151,7 @@ footer .mailto{color:var(--goldl)}
  <div class="wrap">
   <div class="sxvis rv"><svg class="donut" viewBox="0 0 200 200" role="img" aria-label="Distribuzione dei token SexCoin"><circle cx="100" cy="100" r="70" fill="none" stroke="#D4B36A" stroke-width="26" stroke-dasharray="151.94 287.88" stroke-dashoffset="0.00" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#F4EEDF" stroke-width="26" stroke-dasharray="195.92 243.90" stroke-dashoffset="-153.94" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#7F96C4" stroke-width="26" stroke-dasharray="41.98 397.84" stroke-dashoffset="-351.86" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="70" fill="none" stroke="#B8913F" stroke-width="26" stroke-dasharray="41.98 397.84" stroke-dashoffset="-395.84" transform="rotate(-90 100 100)"/><text x="100" y="96" text-anchor="middle" class="dn1">1 mld</text><text x="100" y="118" text-anchor="middle" class="dn2">SXC</text></svg><ul class="sxleg"><li><i style="background:#D4B36A"></i><b>35%</b><span data-k="sxl1">Cashback</span><span class="q">350 mln</span></li><li><i style="background:#F4EEDF"></i><b>45%</b><span data-k="sxl2">Fondatore e sviluppo</span><span class="q">450 mln</span></li><li><i style="background:#7F96C4"></i><b>10%</b><span data-k="sxl3">Liquidità su Uniswap</span><span class="q">~100 mln</span></li><li><i style="background:#B8913F"></i><b>10%</b><span data-k="sxl4">Incentivi partner</span><span class="q">100 mln</span></li></ul></div>
   <div class="rv">
-   <p class="role"><span data-k="crj">Il nostro progetto: SexCoin</span></p>
+   <img class="sxlogo" src="/img/logo-sexcoin.webp" alt="Logo SexCoin" width="439" height="439" loading="lazy"><p class="role"><span data-k="crj">Il nostro progetto: SexCoin</span></p>
    <h2 data-k="x0">SexCoin, dove la partecipazione diventa valore</h2>
    <p class="lead" data-k="x1">SexCoin (SXC) è il nostro progetto crypto: un ecosistema di ricompense basato sul cashback, che collega piattaforme digitali, servizi reali e scambio di token su Ethereum.</p>
    <div class="sxfigs"><div><b>SXC</b><span data-k="sxf1">ticker su Ethereum</span></div><div><b>1 mld</b><span data-k="sxf2">supply fissa</span></div><div><b>35%</b><span data-k="sxf3">riservato al cashback</span></div><div><b>Market Launch</b><span data-k="sxf4">fase attuale</span></div></div>
@@ -1188,7 +1194,7 @@ footer .mailto{color:var(--goldl)}
  <p class="role rv"><span data-k="stpr">I progetti</span></p>
  <h2 class="rv" data-k="stph">Le startup che sosteniamo</h2>
  <article class="spcard rv">
-  <div class="spmark" aria-hidden="true"><span>BV</span></div>
+  <div class="spmark splight"><img src="/img/logo-bonobovibe.webp" alt="Logo Bonobovibe" width="1496" height="508" loading="lazy"></div>
   <div class="spbody">
    <p class="ploc"><span data-k="bvtag">E-commerce · Rimini, Italia · Solo maggiorenni (18+)</span></p>
    <h3>Bonobovibe</h3>
@@ -1199,7 +1205,7 @@ footer .mailto{color:var(--goldl)}
   </div>
  </article>
  <article class="spcard spsmall rv">
-  <div class="spmark" aria-hidden="true"><span>SXC</span></div>
+  <div class="spmark"><img class="spcoin" src="/img/logo-sexcoin.webp" alt="Logo SexCoin" width="439" height="439" loading="lazy"></div>
   <div class="spbody">
    <p class="ploc"><span data-k="sxtag">Crypto · Ethereum</span></p>
    <h3>SexCoin</h3>
